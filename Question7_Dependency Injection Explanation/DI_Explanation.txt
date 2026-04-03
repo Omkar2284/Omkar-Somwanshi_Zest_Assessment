@@ -1,0 +1,19 @@
+Question 7:- Dependency Injection (DI) in ASP.NET Core
+
+How I implement Dependency Injection:-
+
+1. Define the Service: First, I create an interface (e.g., IEmployeeService) and a 
+   class that implements it (e.g., EmployeeService). This keeps the code decoupled.
+
+2. Register the Service: In the Program.cs file, I register the service with the 
+   built-in IoC container. I usually use:
+   builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+   (This ensures a new instance is created for every HTTP request).
+
+3. Inject the Service: Instead of using the 'new' keyword, I "inject" the interface 
+   through the Constructor of my Controller. 
+
+Why I use it:
+- It makes the code much easier to maintain and test (Unit Testing).
+- It prevents "tight coupling" between classes, meaning I can change the 
+  implementation of a service without breaking the Controller.
